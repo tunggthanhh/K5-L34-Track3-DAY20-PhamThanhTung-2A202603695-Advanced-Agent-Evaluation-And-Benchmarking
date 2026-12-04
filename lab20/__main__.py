@@ -1,11 +1,18 @@
 """python -m lab20 {preflight|audit|ofat|baseline|manifest|report|all} [--team NAME] [--force]"""
 import argparse
 import json
+import sys
 
 from . import pipeline
 
 
 def main() -> None:
+    # The report/commentary intentionally contains Vietnamese and Greek symbols
+    # (for example, Δ).  Windows PowerShell commonly starts Python with a
+    # legacy cp1252 stdout, which otherwise makes `python -m lab20 all` fail
+    # midway through a successful pipeline run.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
     p = argparse.ArgumentParser(prog="python -m lab20")
     p.add_argument("step", choices=["preflight", "audit", "ofat", "baseline", "manifest", "report", "all"])
     p.add_argument("--team", default=None, help="team name written into baseline_manifest.yaml")

@@ -85,10 +85,16 @@ def build_manifest(team_name: str, baseline: dict, exclusions: list[dict], k: in
     h_git = harness_commit_sha(HARNESS_DIR)
     h_pin = json.loads((HARNESS_DIR / "PIN.json").read_text(encoding="utf-8"))
     h_match = verify_harness_pin(HARNESS_DIR)
-    prompt_file = HARNESS_DIR / f"prompt_{harness}.txt"
-    if not prompt_file.exists():
-        prompt_file = HARNESS_DIR / "prompt.txt"
-    prompt_sha = sha256_file(prompt_file) if prompt_file.exists() else hashlib.sha256(b"").hexdigest()
+    # Keep the exact prompt used by the selected harness in the freeze
+    # contract.  These names are registered in config/models.yaml and live
+    # under agent_harness/prompts/, not at the legacy prompt_<name>.txt paths.
+    prompt_rel = registry.get("harnesses", {}).get(harness, {}).get("system_prompt")
+    if not prompt_rel:
+        raise ValueError(f"unknown harness or missing system prompt: {harness!r}")
+    prompt_file = ROOT / prompt_rel
+    if not prompt_file.is_file():
+        raise ValueError(f"harness system prompt missing: {prompt_file}")
+    prompt_sha = sha256_file(prompt_file)
 
     t_cfg = registry["targets"][model]
     s_cfg = registry["simulators"][simulator]

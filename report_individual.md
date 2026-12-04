@@ -1,6 +1,6 @@
 # Report C-M1 — PhamThanhTung
 
-Frozen at `2026-12-04T11:25:49+07:00` · benchmark `tau2-bench-retail` @ `7c1e4b9a2f05` · harness `dac13471cfe4` (git, dirty=False)
+Frozen at `2026-12-04T11:37:21+07:00` · benchmark `tau2-bench-retail` @ `7c1e4b9a2f05` · harness `0064ac72186e` (git, dirty=False)
 
 ## 0. Pre-flight
 - Benchmark pin verified: **True** (tree `f41886b8be0205b2…`)
@@ -96,5 +96,5 @@ pass^j curve: j=1: 0.472, j=2: 0.415, j=3: 0.372, j=4: 0.333
 
 ## 4. Frozen manifest (Gate 4)
 - target model `acme-agent-8b-2026-10-01`, simulator `usersim-ref-2026-08-20`
-- system prompt sha256 `e3b0c44298fc1c14…`
+- system prompt sha256 `d86a2784c728a8b6…`
 - protocol k=4, n=4, hard budget cap N21–N23 = **$27.40**
